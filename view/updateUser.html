@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form | Dan Aleko</title>
+  <link rel="stylesheet" href="updateUser.css">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+  <style>
+   
+
+
+  </style>
+  <div class="wrapper">
+    <form action="POST" onsubmit="return  validateNom() "  >
+      <h1>Update User</h1>
+      <div class="input-box">
+        <table>
+            <tr>
+                <td><input type="text" id="nom" name="nom" placeholder="Nom" value="<?php echo $result['nom'] ?>" ></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="prenom" name="prenom" placeholder="Prénom" value="<?php echo $result['prenom'] ?>"></td>
+            </tr>
+            <tr>
+                <td><input type="text"  id="email" name="email" placeholder="Email" value="<?php echo $result['email'] ?>"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="mdp" name="mdp" placeholder="Mot de passe" value="<?php echo $result['mdp'] ?>"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="niveau" name="niveau" placeholder="Niveau" value="<?php echo $result['niveau'] ?>"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="fonctionalite" name="fonctionalite" placeholder="Fonctionnalité" value="<?php echo $result['fonctionalite'] ?>"></td>
+            </tr>
+            <tr>
+                <td><input type="text" id="cin" name="cin" placeholder="CIN" value="<?php echo $result['cin'] ?>"></td>
+            </tr>
+            <tr>
+              <button type="submit"  >update</button>
+            </tr>
+        </table>
+        <i class='bx bxs-user'></i>
+      </div>
+      <div class="input-box">
+        
+        <i class='bx bxs-lock-alt' ></i>
+      </div>
+   
+        
+      </div>
+    </form>
+  </div>
+
+  
+  </body>
+
+</html>

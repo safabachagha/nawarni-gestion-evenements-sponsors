@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>login form</title>
+        <link rel="stylesheet" type="text/css" href="sign in up.css">
+        <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css">
+        <link rel="shortcut icon" type="image/png" href="..\view\src\assets\images\logos\logo2site.png" />
+        
+
+
+
+    </head>
+
+    <body>
+        <div id="success-message-container"></div>
+       
+        <div class="container" id="main">
+            
+                
+            <div class="sign-up">
+                <form method="POST" action="../view/adduser.php" onsubmit="return validateAndSignUp() ">
+                    <h1>Create Account</h1>
+                    
+                    <div class="social-container">
+                    <a href="https://www.facebook.com/" class="social"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.google.tn" class="social"><i class="fab fa-google-plus-g"></i></a>
+                    <a href="https://www.linkedin.com" class="social"><i class="fab fa-linkedin-in"></i></a>
+                    
+                </div>
+                <p> or use your email for registration</p>
+                <input type="text" name="nom" id="nom" placeholder="Nom" required=""> 
+                
+                <input type="text" name="prenom" id="prenom" placeholder="Prenom" required="">
+                <input type="text" name="cin" id="cin" placeholder="Cin" required="">
+                <input type="text" name="niveau" id="niveau" placeholder="taper votre niveau : 1 ou 2 " >
+                <input type="email" name="email" id="email" placeholder="Email" required="">
+                <input type="password" name="mdp" id="mdp" placeholder="Mot de passe" required="">
+                <style>
+                    .radio-container {
+                        display: flex;
+                    }
+                
+                    .radio-container label {
+                        margin-right: 10px;
+                        font-size: 16px; /* Modifier la taille de la police */
+                        font-family: Arial, sans-serif; /* Modifier la famille de police */
+                        color: #333; /* Changer la couleur de la police */
+                    }
+                </style>
+                
+                <div class="radio-container">
+                    <label><input type="radio" name="fonctionalite" value="etudiant"> Etudiant</label>
+                    <label><input type="radio" name="fonctionalite" value="professeur"> Professeur</label>
+                    <label><input type="radio" name="fonctionalite" value="administrateur"> Administrateur</label>
+                </div>
+                
+           
+                
+                  
+                  
+                  
+                <button >Sign Up</button>
+                </form>
+                
+            </div>
+            <div class="sign-in">
+                <form action="#">
+                    <h1>Sign in</h1>
+                    <div class="social-container">
+                        <a href="https://www.facebook.com/" class="social"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.google.tn" class="social"><i class="fab fa-google-plus-g"></i></a>
+                        <a href="https://www.linkedin.com" class="social"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <p> or use your account</p>
+                
+                <input type="email"   id="email1" name="email" placeholder="Email" required="">
+                <input type="password"  id="mdp1" name="pswd" placeholder="password" required="">
+                <a href="#">Forget your Password?</a>
+                <button>Sign in</button>
+                </form>
+                
+            </div>
+
+            <div class="overlay-container">
+                <div class="overlay">
+                    <div class="overlay-left">
+                        <h1>Welcome Back!</h1>
+                        <p>To keep connected with us please login with your personal info</p>
+                        <button id="signIN">Sign In</button>
+                    </div>
+                    <div class="overlay-right">
+                        <img src="..\view\src\assets\images\logos\logo2site.png" width="120" alt="logo" height="100" align="left"/>
+                        <h1>Hello,Freind</h1>
+                        
+                        <p>Enter your personnel details and start journey with us</p>
+                        <button type="submit" id="signUP" >Sign Up</button>
+                    </div> 
+
+
+
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+            const signUpButton=document.getElementById('signUP');
+            const signInButton=document.getElementById('signIN');
+            const main=document.getElementById('main');
+
+            signUpButton.addEventListener('click',()=>{
+                main.classList.add("right-panel-active");
+            });
+            signInButton.addEventListener('click',()=>{
+                main.classList.remove("right-panel-active");
+            });
+
+
+    
+            function validatenom() {
+    const nomInput = document.getElementById('nom');
+    const nomValue = nomInput.value.trim();
+    const lettersOnly = /^[a-zA-Z]+$/;
+
+  
+    if (nomValue.length < 3 || nomValue.length > 15) {
+        alert("Nawarni: Le champ Nom doit avoir une longueur entre 3 et 15 caractères.");
+        return false; 
+    }
+
+    if (!nomValue.match(lettersOnly)) {
+        alert("Nawarni: Le champ Nom ne doit contenir que des lettres.");
+        return false;
+    }
+
+    
+    return true;
+}
+
+
+function validateprenom() {
+    const prenomInput = document.getElementById('prenom');
+    const prenomValue = prenomInput.value.trim(); 
+    const lettersOnly = /^[a-zA-Z]+$/;
+
+   
+    if (prenomValue.length < 3 || prenomValue.length > 15) {
+        alert("Nawarni: Le champ Prénom doit avoir une longueur entre 3 et 15 caractères.");
+        return false; 
+    }
+
+    if (!prenomValue.match(lettersOnly)) {
+        alert("Nawarni: Le champ Prénom ne doit contenir que des lettres.");
+        return false; 
+    }
+
+    return true;
+}
+
+
+function validateCIN() {
+    const cinInput = document.getElementById('cin');
+    const cinValue = cinInput.value.trim();
+    const numbersOnly = /^[0-9]+$/;
+
+ 
+    if (cinValue.length !== 8) {
+        alert("Nawarni: Le champ CIN doit avoir une longueur de 8 caractères.");
+        return false; 
+    }
+
+   
+    if (!cinValue.match(numbersOnly)) {
+        alert("Nawarni: Le champ CIN ne doit contenir que des chiffres.");
+        return false;
+    }
+
+    return true;
+}
+
+
+function validateNiveau() {
+    const niveauInput = document.getElementById('niveau');
+    const niveauValue = niveauInput.value.trim();
+
+  
+    if (niveauValue !== '1' && niveauValue !== '2') {
+        alert("Nawarni: Le champ Niveau doit être soit '1' ou '2'.");
+        return false; 
+    }
+
+    return true;
+}
+
+
+function validateEmail() {
+    const emailInput = document.getElementById('email');
+    const emailValue = emailInput.value.trim();
+    const emailFormat = /\S+@\S+\.\S+/;
+
+    if (!emailValue || !emailValue.match(emailFormat)) {
+        alert("Nawarni: Veuillez entrer une adresse email valide.");
+        return false;
+    }
+
+    return true;
+}
+
+
+function validatePassword() {
+    const passwordInput = document.getElementById('mdp');
+    const passwordValue = passwordInput.value.trim();
+    const uppercaseLetters = /[A-Z]/;
+    const lowercaseLetters = /[a-z]/;
+    const numbers = /[0-9]/;
+
+    if (!uppercaseLetters.test(passwordValue) || !lowercaseLetters.test(passwordValue) || !numbers.test(passwordValue)) {
+        alert("Nawarni: Le mot de passe doit contenir au moins une lettre majuscule, une lettre minuscule et un chiffre.");
+        return false; 
+    }
+
+   
+    
+    return true;
+}
+
+
+
+function validateAndSignUp() {
+    const nomValid = validatenom();
+    const prenomValid = validateprenom();
+    const cinValid = validateCIN();
+    const niveauValid = validateNiveau();
+    const emailValid = validateEmail();
+    const passwordValid = validatePassword();
+
+    // Vérifie si toutes les validations sont valides
+    if (nomValid && prenomValid && cinValid && niveauValid && emailValid && passwordValid) {
+       alert("Bienvenue  \nVotre inscription sur notre site éducatif 'Nawar-nii' a été effectuée avec succès.")
+        return true; 
+    } else {
+        
+        return false;
+    }
+}
+
+function afficherMessageSucces() {
+    const container = document.querySelector('.container');
+    const message = document.createElement('div');
+    message.classList.add('success-message');
+    message.innerHTML = "<h2>Bienvenue</h2><p>Votre inscription sur notre site éducatif 'Nawar-nii' a été effectuée avec succès.</p>";
+    container.appendChild(message);
+}
+
+            
+        </script>
+
+
+    </body>
+</html>
