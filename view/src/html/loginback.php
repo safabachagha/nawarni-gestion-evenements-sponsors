@@ -10,7 +10,7 @@ session_start();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Vérifier le captcha
     $captcha_response = $_POST['g-recaptcha-response'];
-    $secret_key = '6Lc7rdEpAAAAAMTA7MFygGxioSV86A_Ls4tJPXHg'; // Remplacez par votre clé secrète reCAPTCHA
+    $secret_key = 'VOTRE_CLE_SECRETE_RECAPTCHA'; // Remplacez par votre clé secrète reCAPTCHA
     $url = 'https://www.google.com/recaptcha/api/siteverify';
     $data = array(
         'secret' => $secret_key,
